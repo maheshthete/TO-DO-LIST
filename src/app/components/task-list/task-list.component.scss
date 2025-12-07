@@ -1,0 +1,197 @@
+
+
+.task-card {
+  background: #ffffff;
+  border: 1px solid #ddd;
+  padding: 0;
+  border-radius: 6px;
+  width: 100%;
+  margin: 20px auto;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+/* Header */
+.task-header {
+  display: flex;
+  justify-content: space-between;
+  padding: 15px;
+  background: #f8f8f8;
+  border-bottom: 1px solid #eee;
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.task-icon {
+  width: 40px;
+  height: 40px;
+  background-image: url('../../images/image1.png');
+  background-size: cover;
+  background-repeat: no-repeat;
+  display: inline-block;
+}
+
+.subtitle {
+  font-size: 12px;
+  color: gray;
+}
+
+.record-count {
+  font-size: 12px;
+}
+
+.yellow-btn {
+  background: #fde4a3;
+  border: 1px solid #f7d47a;
+  padding: 6px 14px;
+  margin-left: 10px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.search-box {
+  position: relative;
+      margin-left: 12px;
+    margin-top: 12px;
+}
+
+.search-box input {
+  padding: 6px 26px 6px 8px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+.search-icon {
+  position: absolute;
+  right: 8px;
+  top: 7px;
+  width: 14px;
+  height: 14px;
+  background-image: url('../../images/image.png');
+  
+  background-size: cover;
+}
+
+/* Table */
+.task-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.task-table th {
+  background: #f6f6f6;
+  padding: 10px;
+  text-align: left;
+  border-bottom: 1px solid #ddd;
+}
+
+.task-table td {
+  padding: 10px;
+  border-bottom: 1px solid #ddd;
+}
+
+.user-link {
+  color: #3b73f0;
+  cursor: pointer;
+}
+
+/* Menu Dropdown */
+.menu-cell {
+  position: relative;
+}
+
+.menu-btn {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  font-size: 18px;
+}
+
+.menu-dropdown {
+  position: absolute;
+  background: #fff;
+  border: 1px solid #ddd;
+  right: 0;
+  margin-top: 5px;
+  border-radius: 4px;
+  width: 100px;
+  box-shadow: 0 0 5px rgba(0,0,0,0.2);
+}
+
+.menu-dropdown button {
+  display: block;
+  width: 100%;
+  padding: 8px;
+  text-align: left;
+  background: white;
+  border: none;
+  cursor: pointer;
+}
+
+.menu-dropdown button:hover {
+  background: #f3f3f3;
+}
+
+/* Pagination */
+.pagination {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px;
+}
+
+.page-buttons button {
+  margin: 0 4px;
+}
+--
+.modal-backdrop {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(0,0,0,0.5);
+  z-index: 999;
+}
+
+.modal-box {
+  position: fixed;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  background: white;
+  padding: 20px;
+  width: 380px;
+  border-radius: 10px;
+  z-index: 1000;
+  box-shadow: 0 3px 20px rgba(0,0,0,0.3);
+}
+
+.modal-box input,
+.modal-box select,
+.modal-box textarea {
+  width: 100%;
+  padding: 6px;
+  margin-bottom: 12px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+}
+
+.modal-buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+.modal-buttons button {
+  padding: 8px 15px;
+  border: none;
+  cursor: pointer;
+  border-radius: 6px;
+  background: #007bff;
+  color: white;
+}
+
+button.cancel {
+  background: #777;
+}

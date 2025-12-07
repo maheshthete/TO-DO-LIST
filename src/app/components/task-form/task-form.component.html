@@ -1,0 +1,23 @@
+
+<div class="task-form-root">
+  <h2>{{ editMode ? 'Edit Task' : 'Add Task' }}</h2>
+  <form [formGroup]="form" (ngSubmit)="save()">
+    <div class="form-row">
+      <label for="title">Title</label>
+      <input id="title" formControlName="title" placeholder="Task title" />
+      <div class="error" *ngIf="form.get('title')?.touched && form.get('title')?.invalid">
+        Title is required.
+      </div>
+    </div>
+
+    <div class="form-row">
+      <label for="description">Description</label>
+      <textarea id="description" formControlName="description" rows="4" placeholder="Optional details"></textarea>
+    </div>
+
+    <div class="form-actions">
+      <button type="button" (click)="cancel()">Cancel</button>
+      <button type="submit" class="primary">{{ editMode ? 'Update' : 'Add' }}</button>
+    </div>
+  </form>
+</div>

@@ -1,0 +1,115 @@
+
+<div class="task-card">
+
+ 
+  <div class="task-header">
+    <div class="header-left">
+      <img  class="task-icon" /> <!-- images -->
+      <div>
+        <h3>Tasks</h3>
+        <span class="subtitle">All Tasks</span>
+        <div class="record-count">{{ filteredTasks.length }} records</div>
+      </div>
+    </div>
+
+    <div class="header-right">
+      <button class="yellow-btn" (click)="addTask()">New Task</button>
+      <button class="yellow-btn" (click)="refresh()">Refresh</button>
+
+      <div class="search-box">
+        <input type="text" placeholder="Search" [(ngModel)]="searchText" (input)="onSearchChange()" />
+        <i class="search-icon"></i>
+      </div>
+    </div>
+  </div>
+
+  <!-- Table -->
+  <table class="task-table">
+    <thead>
+      <tr>
+        <th></th>
+        <th>Assigned To</th>
+        <th>Status</th>
+        <th>Due Date</th>
+        <th>Priority</th>
+        <th>Comments</th>
+        <th></th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr *ngFor="let task of pagedTasks">
+        <td><input type="checkbox" [(ngModel)]="task.selected" /></td>
+
+        <td><a class="user-link">{{ task.assignedTo }}</a></td>
+
+        <td>{{ task.status }}</td>
+        <td>{{ task.dueDate }}</td>
+        <td>{{ task.priority }}</td>
+        <td>{{ task.comment }}</td>
+
+        <td class="menu-cell">
+          <div class="menu-wrapper">
+            <button (click)="toggleMenu(task)" class="menu-btn">⋮</button>
+            <div class="menu-dropdown" *ngIf="task.showMenu">
+              <button (click)="editTask(task,i)">Edit</button>
+              <button (click)="deleteTask(task)">Delete</button>
+            </div>
+          </div>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- Pagination -->
+  <div class="pagination">
+
+    <select [(ngModel)]="pageSize" (change)="updatePagination()">
+      <option *ngFor="let size of pageSizes" [value]="size">{{ size }}</option>
+    </select>
+
+    <div class="page-buttons">
+      <button (click)="goToFirst()">« First</button>
+      <button (click)="goToPrev()">‹ Prev</button>
+      <span>{{ currentPage }}</span>
+      <button (click)="goToNext()">Next ›</button>
+      <button (click)="goToLast()">Last »</button>
+    </div>
+  </div>
+
+<div class="modal-backdrop" *ngIf="showModal"></div>
+
+<!-- POPUP MODAL -->
+<div class="modal-box" *ngIf="showModal">
+  <h2>{{ isEditMode ? 'Edit Task' : 'Add New Task' }}</h2>
+
+  <label>Assigned To:</label>
+  <input type="text" [(ngModel)]="formData.assignedTo">
+
+  <label>Status:</label>
+  <select [(ngModel)]="formData.status">
+    <option>Completed</option>
+    <option>In Progress</option>
+    <option>Not Started</option>
+  </select>
+
+  <label>Due Date:</label>
+  <input type="date" [(ngModel)]="formData.dueDate">
+
+  <label>Priority:</label>
+  <select [(ngModel)]="formData.priority">
+    <option>Low</option>
+    <option>Normal</option>
+    <option>High</option>
+  </select>
+
+  <label>Comment:</label>
+  <textarea [(ngModel)]="formData.comment"></textarea>
+
+  <div class="modal-buttons">
+    <button (click)="saveTask()">Save</button>
+    <button class="cancel" (click)="closeModal()">Cancel</button>
+  </div>
+</div>
+
+</div>
